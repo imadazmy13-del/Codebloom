@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9ff">
+    <meta name="description" content="Learn to code one small, satisfying lesson at a time.">
+    <title>CodeBloom — Learn to code, one lesson at a time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="CodeBloom home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M9 29h12a6 6 0 0 0 0-12h-2a6 6 0 0 1 0-12h7" stroke="#9BE7BE" stroke-width="5" stroke-linecap="round"/><path d="M24 5h4" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="3.5" r="1" fill="#39304F"/><path d="M29 5c3 0 4 1 5 3" stroke="#FF8791" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <span>code<span class="brand-accent">bloom</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#home">
+            <span class="nav-icon" aria-hidden="true">⌂</span><span>Learn</span>
+          </a>
+          <a class="nav-link" href="#courses">
+            <span class="nav-icon code-icon" aria-hidden="true">&lt;/&gt;</span><span>Courses</span>
+          </a>
+          <button class="nav-link" type="button" data-panel="playground">
+            <span class="nav-icon code-icon" aria-hidden="true">⌘</span><span>Playground</span>
+          </button>
+          <button class="nav-link" type="button" data-panel="leaderboard">
+            <span class="nav-icon" aria-hidden="true">♧</span><span>Leaderboard</span>
+          </button>
+          <button class="nav-link" type="button" data-panel="achievements">
+            <span class="nav-icon" aria-hidden="true">◇</span><span>Achievements</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-streak">
+          <span class="streak-icon" aria-hidden="true">✦</span>
+          <div><strong id="sidebar-streak">0 day streak</strong><span>Little by little adds up.</span></div>
+        </div>
+        <button class="profile-button" type="button" data-panel="profile">
+          <span class="avatar">C</span><span class="profile-copy"><strong>Curious coder</strong><small>Level <span id="profile-level">1</span> learner</small></span><span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div class="breadcrumb"><span>My learning</span><span class="breadcrumb-slash">/</span><strong>Today</strong></div>
+          <div class="topbar-actions">
+            <div class="top-stat streak-stat" title="Daily streak"><span aria-hidden="true">✦</span><strong id="top-streak">0</strong></div>
+            <div class="top-stat xp-stat" title="Experience points"><span aria-hidden="true">✧</span><strong id="top-xp">0 XP</strong></div>
+            <button class="playground-shortcut" type="button" data-panel="playground"><span aria-hidden="true">⌘</span> Playground</button>
+            <button class="avatar top-avatar" type="button" data-panel="profile" aria-label="Open profile">C</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+              <h1>A little code.<br><span>A lot of possibility.</span></h1>
+              <p class="welcome-copy">Build a coding habit that sticks. Pick up where you left off, or try something new.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+              <div class="art-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-code"><span class="code-purple">def</span> grow():<br>&nbsp;&nbsp;<span class="code-yellow">return</span> <span class="code-green">"you"</span> <span class="code-pink">+ "&lt;3"</span></div></div>
+              <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+              <div class="snake-buddy"><span class="snake-body"></span><span class="snake-head"><i></i><i></i></span><span class="snake-tongue"></span></div>
+            </div>
+          </section>
+
+          <section class="daily-card" aria-label="Daily goal">
+            <div class="daily-icon" aria-hidden="true">✦</div>
+            <div class="daily-copy"><strong>Your daily goal</strong><span id="goal-copy">One lesson a day. You’ve got this!</span></div>
+            <div class="goal-progress"><div class="goal-track"><span id="goal-fill"></span></div><span id="goal-count">0 / 1</span></div>
+            <button class="icon-button goal-help" type="button" data-panel="goal" aria-label="About your daily goal">?</button>
+          </section>
+
+          <section class="continue-section" aria-labelledby="continue-title">
+            <div class="section-heading">
+              <div><p class="section-kicker">PICK UP THE THREAD</p><h2 id="continue-title">Your learning path</h2></div>
+              <button class="text-button" type="button" id="all-courses-button">Explore all courses <span aria-hidden="true">↗</span></button>
+            </div>
+            <article class="continue-card">
+              <div class="course-emblem python-emblem" aria-hidden="true"><span>Py</span><i></i></div>
+              <div class="continue-info">
+                <div class="continue-meta"><span class="pill beginner-pill">BEGINNER</span><span class="dot-separator">·</span><span>Python</span></div>
+                <h3 id="continue-lesson">Your first lines of code</h3>
+                <p id="continue-subtitle">Start with the building blocks. No experience needed.</p>
+                <div class="lesson-progress-row"><div class="lesson-track"><span id="python-progress"></span></div><span id="python-progress-label">0% complete</span></div>
+              </div>
+              <button class="primary-button continue-button" type="button" data-start="python"><span id="continue-button-text">Start learning</span><span class="button-arrow" aria-hidden="true">→</span></button>
+              <div class="card-decoration" aria-hidden="true">✳</div>
+            </article>
+          </section>
+
+          <section class="courses-section" id="courses" aria-labelledby="courses-title">
+            <div class="section-heading courses-heading">
+              <div><p class="section-kicker">FIND YOUR FLOW</p><h2 id="courses-title">Choose your language</h2></div>
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Find a language" aria-label="Search courses"></label>
+            </div>
+            <div class="course-filters" role="group" aria-label="Filter courses">
+              <button class="filter-chip selected" type="button" data-filter="all">All courses <span>7</span></button>
+              <button class="filter-chip" type="button" data-filter="beginner">Beginner friendly</button>
+              <button class="filter-chip" type="button" data-filter="web">Web development</button>
+            </div>
+            <div class="course-grid" id="course-grid"></div>
+            <p class="no-results" id="no-results" hidden>No courses match that search. Try another language.</p>
+          </section>
+
+          <footer class="page-footer"><span>Made for curious minds <span class="footer-heart">♥</span></span><span>Small steps. Real skills.</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="lesson-dialog" id="lesson-dialog" aria-labelledby="lesson-title">
+      <div class="lesson-topline"><span class="lesson-label" id="lesson-label">PYTHON · LESSON 1</span><button class="close-button" type="button" data-close aria-label="Close lesson">×</button></div>
+      <div class="lesson-progress-track"><span id="lesson-progress"></span></div>
+      <div class="lesson-body">
+        <div class="lesson-step-icon" id="lesson-step-icon">🐍</div>
+        <p class="section-kicker">A QUICK LITTLE CHALLENGE</p>
+        <h2 id="lesson-title">Loading your lesson...</h2>
+        <p class="lesson-prompt" id="lesson-prompt"></p>
+        <div class="code-example" id="code-example"></div>
+        <p class="answer-label">CHOOSE THE BEST ANSWER</p>
+        <div class="answer-list" id="answer-list"></div>
+        <div class="answer-feedback" id="answer-feedback" aria-live="polite"></div>
+        <button class="primary-button lesson-submit" id="lesson-submit" type="button" disabled>Check answer <span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
+      <div class="course-dialog-header">
+        <div class="course-dialog-icon" id="course-dialog-icon" aria-hidden="true">🐍</div>
+        <div><p class="section-kicker" id="course-dialog-kicker">YOUR COURSE</p><h2 id="course-dialog-title">Python</h2><p class="course-dialog-description" id="course-dialog-description"></p></div>
+        <button class="close-button course-close" type="button" data-close aria-label="Close course">×</button>
+      </div>
+      <div class="course-dialog-progress"><div class="lesson-track"><span id="course-dialog-progress"></span></div><span id="course-dialog-progress-label">0 / 0 lessons</span></div>
+      <div class="unit-list" id="unit-list"></div>
+    </dialog>
+
+    <dialog class="playground-dialog" id="playground-dialog" aria-labelledby="playground-title">
+      <div class="playground-header">
+        <div><p class="section-kicker">YOUR VERY OWN SANDBOX</p><h2 id="playground-title">Python playground</h2><p>Write a little code, then press run and see what happens.</p></div>
+        <button class="close-button" type="button" data-close aria-label="Close playground">×</button>
+      </div>
+      <div class="playground-toolbar"><span class="playground-language"><span class="python-dot"></span> Python 3</span><span class="runtime-status" id="runtime-status"><i></i> Internet needed on first run</span><div class="playground-actions"><button class="reset-button" type="button" id="reset-code">Reset</button><button class="run-button" type="button" id="run-code"><span aria-hidden="true">▶</span> Run code</button></div></div>
+      <div class="playground-workspace">
+        <div class="editor-wrap"><div class="editor-gutter" id="editor-gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5</div><textarea class="code-editor" id="code-editor" aria-label="Python code editor" spellcheck="false" autocapitalize="off" autocomplete="off">name = "coder"
+print(f"Hello, {name}!")
+
+for step in range(1, 4):
+    print(f"Little step {step}!")</textarea></div>
+        <div class="output-panel"><div class="output-heading"><span>OUTPUT</span><button class="clear-output" id="clear-output" type="button">Clear</button></div><pre id="playground-output" aria-live="polite">Your output will show up here.</pre></div>
+      </div>
+      <div class="playground-footer"><span>Tip: try changing the code above ✨</span><span>Python runs in your browser; the runtime downloads on first use.</span></div>
+    </dialog>
+
+    <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+      <button class="close-button info-close" type="button" data-close aria-label="Close">×</button>
+      <div class="info-ornament" aria-hidden="true">✳</div>
+      <p class="section-kicker" id="info-kicker">YOUR SPACE</p>
+      <h2 id="info-title">A little more about you</h2>
+      <div class="info-content" id="info-content"></div>
+      <button class="primary-button info-done" type="button" data-close>Sounds good <span aria-hidden="true">→</span></button>
+    </dialog>
+  </body>
+</html>
